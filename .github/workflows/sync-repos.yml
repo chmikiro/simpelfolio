@@ -1,0 +1,65 @@
+name: Sync repos
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          jq empty portfolio.json || { echo "::error::portfolio.json is invalid JSON"; exit 1; }
+          curl -sSf "https://api.github.com/users/${{ github.repository_owner }}/repos?per_page=100&sort=pushed" > /tmp/all.json
+
+          ORDER=$(jq -r '.order // [] | length' portfolio.json)
+          if [ "$ORDER" -gt 0 ]; then
+            jq -n --slurpfile cfg portfolio.json --slurpfile all /tmp/all.json '
+              [ $cfg[0].order[] as $name
+              | $all[0][] | select(.name == $name and .fork==false and .archived==false)
+              | {name,description,html_url,language,stargazers_count} ]' > /tmp/filtered.json
+            jq -r '.order[]' portfolio.json | while read -r name; do
+              jq -e --arg n "$name" 'any(.[]; .name == $n)' /tmp/filtered.json > /dev/null \
+                || echo "::warning::Repo '$name' in portfolio.json not found (or is fork/archived)"
+            done
+          else
+            jq '[.[] | select(.fork==false and .archived==false)
+              | {name,description,html_url,language,stargazers_count}]' /tmp/all.json > /tmp/filtered.json
+          fi
+
+          jq -r '.featured // [] | .[]' portfolio.json | while read -r name; do
+            jq -e --arg n "$name" 'any(.[]; .name == $n)' /tmp/filtered.json > /dev/null \
+              || echo "::warning::Featured repo '$name' not found in filtered list"
+          done
+
+          HERO=$(jq -r '.hero.repo // empty' portfolio.json)
+          if [ -n "$HERO" ]; then
+            IMG=$(jq -r '.hero.image // empty' portfolio.json)
+            ALT=$(jq -r '.hero.alt // empty' portfolio.json)
+            [ -n "$ALT" ] || { echo "::error::hero.alt is required (accessibility)"; exit 1; }
+            [ -f "$IMG" ] || { echo "::error::hero image '$IMG' not found in repo"; exit 1; }
+            jq --arg n "$HERO" --arg img "$IMG" --arg alt "$ALT" '
+              [ .[] | select(.name == $n and .fork==false and .archived==false)
+              | {name,description,html_url,language,stargazers_count,image:$img,alt:$alt} ]
+              | .[0] // null' /tmp/all.json > /tmp/hero.json
+            if [ "$(cat /tmp/hero.json)" = "null" ]; then
+              echo "::warning::Hero repo '$HERO' not found (or is fork/archived) - hero disabled"
+            fi
+          else
+            echo null > /tmp/hero.json
+          fi
+
+          jq -n --slurpfile f /tmp/filtered.json --slurpfile h /tmp/hero.json \
+            --slurpfile cfg portfolio.json --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '
+            { generated_at: $now
+            , hero: $h[0]
+            , featured: ($cfg[0].featured // [])
+            , repos: ($f[0] | if ($cfg[0].hero_in_grid // false) then . else map(select(.name != ($cfg[0].hero.repo // ""))) end) }' > repos.json
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'chore: sync repos.json'
