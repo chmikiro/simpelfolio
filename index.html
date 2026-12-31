@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="chmikiro.dev">
+<meta property="og:title" content="chmikiro portfolio">
+<meta property="og:description" content="stuff i do">
+<meta property="og:type" content="website">
+<meta http-equiv="Content-Security-Policy"
+ content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>chmikiro portfolio</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <h1>chmikiro (aka <a href="https://petrichaos.com" lang="es" hreflang="en" rel="noopener noreferrer">petrichaos</a>)</h1>
+   
+  <p> strat. consulting for a living &amp; freestyle dev/coding to try fixing this big tech shitshow: privacy is not just an option or a toggle..</p>
+  <button id="theme" type="button" aria-label="Color theme: auto. Activate to switch to light.">theme: auto</button>
+</header>
+<main id="main" tabindex="-1">
+  <noscript><p class="note">This page needs JavaScript to list projects. <a href="https://github.com/YOUR_USER" rel="noopener noreferrer">Browse them on GitHub</a>.</p></noscript>
+  <section id="featured-wrap" aria-labelledby="featured-h" hidden>
+    <h2 id="featured-h">Featured</h2>
+    <ul id="featured" class="grid featured" role="list"></ul>
+  </section>
+  <section aria-labelledby="projects-h">
+    <div class="toolbar">
+      <h2 id="projects-h">Projects</h2>
+      <label for="search" class="sr-only">Filter projects by name or language</label>
+      <input id="search" type="search" placeholder="Filter by name or language…" aria-controls="repos" autocomplete="off">
+    </div>
+    <p id="updated" class="updated"></p>
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+    <ul id="repos" class="grid" role="list"></ul>
+  </section>
+</main>
+<footer>
+ <p>
+  Thid page collects
+  <a href="https://en.wiktionary.org/wiki/nada_de_nada" lang="es" hreflang="en" rel="noopener noreferrer">nada de nada</a>,
+  <a href="https://fr.wiktionary.org/wiki/rien_de_rien" lang="fr" hreflang="fr" rel="noopener noreferrer">rien de rien</a>,
+  <a href="https://en.wiktionary.org/wiki/walou" lang="fr" hreflang="en" rel="noopener noreferrer">walou</a>.
+ </p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "hero": {
+    "repo": "tunneld",
+    "image": "images/hero.png",
+    "alt": "Tunnel'd, a network forensics app: dark screen with the tagline 'See where your traffic really goes', badges for GPL-3.0, offline-first and no accounts, and a phone showing VPN connection history and a VirusTotal IP lookup."
+  },
+  "hero_in_grid": false,
+  "featured": ["tunneld"],
+  "order": ["flexlists", "Firefox-DNS-Quick-Toggle", "protonmail-wrapped-for-windows", "betteravoidtor"]
+}

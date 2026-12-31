@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-30T13:48:07Z",
+  "hero": {
+    "name": "tunneld",
+    "description": "Android app to locally log IP address changes with data viz/analytics, test for DNS leaks, run IP/domain scans, back-up/restore. Proudly lighweight (and bloat-free ofc)",
+    "html_url": "https://github.com/chmikiro/tunneld",
+    "language": "Kotlin",
+    "stargazers_count": 3,
+    "image": "images/hero.png",
+    "alt": "Tunnel'd, a network forensics app: dark screen with the tagline 'See where your traffic really goes', badges for GPL-3.0, offline-first and no accounts, and a phone showing VPN connection history and a VirusTotal IP lookup."
+  },
+  "featured": [
+    "tunneld"
+  ],
+  "repos": [
+    {
+      "name": "flexlists",
+      "description": "Generate formatted proxy lists from Mullvad local socks5 schemes",
+      "html_url": "https://github.com/chmikiro/flexlists",
+      "language": "Python",
+      "stargazers_count": 0
+    },
+    {
+      "name": "Firefox-DNS-Quick-Toggle",
+      "description": "Toolbar extension to switch DNS-over-HTTPS providers in Firefox & Mullvad Browser",
+      "html_url": "https://github.com/chmikiro/Firefox-DNS-Quick-Toggle",
+      "language": "JavaScript",
+      "stargazers_count": 1
+    },
+    {
+      "name": "protonmail-wrapped-for-windows",
+      "description": "Simple mail.proton.me in an Electron wrapper.",
+      "html_url": "https://github.com/chmikiro/protonmail-wrapped-for-windows",
+      "language": null,
+      "stargazers_count": 1
+    },
+    {
+      "name": "betteravoidtor",
+      "description": "As the title doesn't suggest, in this place is an updated list of malicious + very highly suspicious TOR relays/exits mainly (based on public data)",
+      "html_url": "https://github.com/chmikiro/betteravoidtor",
+      "language": null,
+      "stargazers_count": 1
+    }
+  ]
+}
