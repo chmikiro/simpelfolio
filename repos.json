@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T14:44:23Z",
+  "generated_at": "2027-01-02T13:17:06Z",
   "hero": {
     "name": "tunneld",
     "description": "Android app to locally log IP address changes with data viz/analytics, test for DNS leaks, run IP/domain scans, back-up/restore. Proudly lighweight (and bloat-free ofc)",
